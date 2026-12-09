@@ -4,6 +4,25 @@ document.addEventListener('DOMContentLoaded', () => {
     const navbar = document.getElementById('navbar');
     const heroContent = document.querySelector('.hero-content');
     const heroImage = document.querySelector('.hero-image');
+
+    // Year-End Closure Ribbon: client-side auto-expiry safety net + dismissal
+    const closureRibbon = document.getElementById('closure-ribbon');
+    const closureDismissBtn = document.getElementById('closureRibbonDismiss');
+
+    if (closureRibbon) {
+        if (new Date() >= new Date(2027, 0, 5)) {
+            closureRibbon.hidden = true;
+        } else if (closureDismissBtn) {
+            closureDismissBtn.addEventListener('click', () => {
+                closureRibbon.hidden = true;
+                const mainContent = document.getElementById('main-content');
+                if (mainContent) {
+                    mainContent.setAttribute('tabindex', '-1');
+                    mainContent.focus({ preventScroll: true });
+                }
+            });
+        }
+    }
     
     // Optimized Scroll Handlers with requestAnimationFrame
     let scrollTicking = false;
@@ -87,8 +106,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const targetElement = document.querySelector(targetId);
             
             if (targetElement) {
+                const navOffset = navbar ? navbar.offsetHeight + 14 : 112;
                 window.scrollTo({
-                    top: targetElement.offsetTop - 125, // Offset for new fixed nav height
+                    top: targetElement.offsetTop - navOffset,
                     behavior: 'smooth'
                 });
             }

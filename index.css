@@ -11,7 +11,7 @@
     
     --transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-    --nav-height: 110px; /* Reduced from 165px */
+    --nav-height: 98px; /* Scaled to ~90% of 110px */
 }
 
 * {
@@ -22,6 +22,12 @@
 
 html {
     scroll-behavior: smooth;
+}
+
+@media (min-width: 769px) {
+    html {
+        font-size: 90%; /* 14.4px base on desktop/tablet; keep <=768px at 100% */
+    }
 }
 
 body {
@@ -68,7 +74,7 @@ textarea:focus-visible,
 }
 
 .container {
-    max-width: 1400px;
+    max-width: 1260px;
     margin: 0 auto;
     padding: 0 3rem;
 }
@@ -253,12 +259,184 @@ textarea:focus-visible,
 }
 
 .nav-logo img {
-    height: 70px; /* Reduced from 100px to make header thinner */
+    height: 63px; /* Scaled to 90% of 70px */
     width: auto;
     object-fit: contain;
     display: block;
     mix-blend-mode: multiply;
     filter: contrast(1.2) brightness(1.1);
+}
+
+#main-content:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* Year-End Closure Notification Ribbon */
+.closure-ribbon {
+    margin-top: var(--nav-height);
+    background: linear-gradient(90deg, #0A2540 0%, var(--primary-blue) 60%, var(--accent-blue) 100%);
+    color: var(--white);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    position: relative;
+    z-index: 20;
+}
+
+.closure-ribbon[hidden] {
+    display: none;
+}
+
+.closure-ribbon-inner {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 0.6rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+}
+
+.closure-ribbon-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.closure-ribbon-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.closure-ribbon-badge {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: var(--white);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.18rem 0.6rem;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.closure-ribbon-dates {
+    font-size: 0.92rem;
+    line-height: 1.35;
+    color: var(--white);
+    margin: 0;
+}
+
+.closure-ribbon-points {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem 1.75rem;
+    margin: 0;
+    padding: 0;
+}
+
+.closure-ribbon-points li {
+    position: relative;
+    padding-left: 0.85rem;
+    font-size: 0.84rem;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.closure-ribbon-points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.5em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #93C5FD;
+}
+
+.closure-ribbon-close {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--white);
+    font-size: 1.3rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.closure-ribbon-close:hover {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.closure-ribbon-close:focus-visible {
+    outline: 3px solid var(--white);
+    outline-offset: 2px;
+}
+
+.closure-ribbon:not([hidden]) + .split-hero {
+    margin-top: 0;
+}
+
+.closure-ribbon:not([hidden]) + .split-hero .hero-left {
+    padding-top: 2.5rem;
+}
+
+@media (max-width: 1024px) {
+    .closure-ribbon-points {
+        grid-template-columns: 1fr;
+        gap: 0.3rem;
+    }
+
+    .closure-ribbon:not([hidden]) + .split-hero .hero-left {
+        padding-top: 3rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .closure-ribbon {
+        margin-top: 80px;
+    }
+
+    .closure-ribbon-inner {
+        padding: 0.75rem 1.5rem;
+        align-items: flex-start;
+    }
+
+    .closure-ribbon:not([hidden]) + .split-hero .hero-left {
+        padding-top: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .closure-ribbon-inner {
+        padding: 0.7rem 1.25rem;
+        gap: 0.75rem;
+    }
+
+    .closure-ribbon-dates {
+        font-size: 0.86rem;
+    }
+
+    .closure-ribbon-points li {
+        font-size: 0.8rem;
+    }
+
+    .closure-ribbon:not([hidden]) + .split-hero .hero-left {
+        padding-top: 1.25rem !important;
+    }
 }
 
 /* Hero Section (Universal Base) */
@@ -272,7 +450,7 @@ textarea:focus-visible,
 .split-hero, .angled-split-hero {
     display: grid;
     grid-template-columns: 50% 50%; /* Revert to 50% to make the picture less "big" */
-    min-height: 480px; /* Force a shorter height so the image naturally zooms out more horizontally */
+    min-height: 432px; /* Scaled to 90% of 480px */
     width: 100% !important;
     background-color: #ffffff;
     align-items: stretch;
@@ -286,7 +464,7 @@ textarea:focus-visible,
     flex-direction: column;
     align-items: flex-start; 
     justify-content: center;
-    padding: 130px 8% 60px; 
+    padding: 117px 8% 54px; 
     background-color: #ffffff;
     position: relative;
     z-index: 10;
@@ -346,7 +524,7 @@ textarea:focus-visible,
     margin-top: 1.5rem;
     margin-bottom: 3rem; /* Reduced margin to pull buttons up and reduce empty space */
     width: 100%;
-    max-width: 700px; /* Reduced to favor 3-line wrap for better readability */
+    max-width: 630px; /* Scaled to 90% of 700px */
     color: var(--dark-grey);
     line-height: 1.8; /* Increased line-height to fix "squashed" text */
 }
@@ -1264,15 +1442,15 @@ textarea:focus-visible,
     position: fixed;
     bottom: 30px;
     right: 30px;
-    width: 65px;
-    height: 65px;
+    width: 58px;
+    height: 58px;
     background-color: #15803D;
     color: #fff;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 35px;
+    font-size: 31px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.2);
     z-index: 1000;
     transition: var(--transition);
@@ -1289,15 +1467,15 @@ textarea:focus-visible,
     position: fixed;
     bottom: 30px;
     right: 30px;
-    width: 65px;
-    height: 65px;
+    width: 58px;
+    height: 58px;
     background-color: #15803D;
     color: #fff;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 35px;
+    font-size: 31px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.2);
     z-index: 9999;
     transition: var(--transition);

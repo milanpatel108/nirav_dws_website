@@ -50,16 +50,17 @@
 
         :root {
             --primary-blue: #0047AB; --accent-blue: #0076CE; --black: #121212; --dark-grey: #2D2D2D; --light-grey: #F8F9FA; --white: #FFFFFF;
-            --font-heading: 'Playfair Display', serif; --font-body: 'Inter', sans-serif; --nav-height: 110px;
+            --font-heading: 'Playfair Display', serif; --font-body: 'Inter', sans-serif; --nav-height: 98px;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        @media (min-width: 769px) { html { font-size: 90%; } }
         body { background-color: var(--white); color: var(--black); font-family: var(--font-body); line-height: 1.7; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
-        .container { max-width: 1400px; margin: 0 auto; padding: 0 3rem; }
+        .container { max-width: 1260px; margin: 0 auto; padding: 0 3rem; }
         .navbar { position: fixed; top: 0; left: 0; right: 0; width: 100%; z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 5%; background: var(--white); border-bottom: 1px solid rgba(0, 0, 0, 0.05); transition: background-color 0.4s, padding 0.4s, box-shadow 0.4s; transform: translateZ(0); backface-visibility: hidden; }
-        .nav-logo img { height: 70px; width: 56px; object-fit: contain; display: block; mix-blend-mode: multiply; filter: contrast(1.2) brightness(1.1); }
+        .nav-logo img { height: 63px; width: auto; object-fit: contain; display: block; mix-blend-mode: multiply; filter: contrast(1.2) brightness(1.1); }
         .hero { width: 100%; position: relative; overflow: hidden; background: #fff; }
-        .split-hero { display: grid; grid-template-columns: 50% 50%; min-height: 480px; width: 100%; background-color: #ffffff; align-items: stretch; position: relative; }
-        .hero-left { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 130px 8% 60px; background-color: #ffffff; position: relative; z-index: 10; }
+        .split-hero { display: grid; grid-template-columns: 50% 50%; min-height: 432px; width: 100%; background-color: #ffffff; align-items: stretch; position: relative; }
+        .hero-left { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 117px 8% 54px; background-color: #ffffff; position: relative; z-index: 10; }
         .hero-title { font-family: var(--font-heading); font-size: 3.8rem; line-height: 1.15; margin-bottom: 2rem; color: var(--black); font-weight: 800; }
         .hero-right { position: relative; background-color: #ffffff; display: flex; align-items: stretch; height: 100%; width: 100%; overflow: hidden; aspect-ratio: 1184 / 864; }
         .hero-carousel { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -70,13 +71,42 @@
         .btn { display: inline-flex; align-items: center; justify-content: center; padding: 1.1rem 3rem; border-radius: 8px; text-decoration: none; font-weight: 600; cursor: pointer; transition: 0.4s; border: 1px solid transparent; }
         .btn-primary { background-color: var(--primary-blue); color: var(--white); }
         .gradient-text { background: linear-gradient(90deg, var(--primary-blue), var(--accent-blue)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        #main-content:focus:not(:focus-visible) { outline: none; }
+        .closure-ribbon { margin-top: var(--nav-height); background: linear-gradient(90deg, #0A2540 0%, var(--primary-blue) 60%, var(--accent-blue) 100%); color: var(--white); border-bottom: 1px solid rgba(255, 255, 255, 0.16); position: relative; z-index: 20; }
+        .closure-ribbon[hidden] { display: none; }
+        .closure-ribbon-inner { max-width: 1260px; margin: 0 auto; padding: 0.6rem 3rem; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
+        .closure-ribbon-content { display: flex; flex-direction: column; gap: 0.35rem; flex: 1; min-width: 0; }
+        .closure-ribbon-header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; }
+        .closure-ribbon-badge { display: inline-flex; align-items: center; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.28); color: var(--white); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.18rem 0.6rem; border-radius: 999px; white-space: nowrap; }
+        .closure-ribbon-dates { font-size: 0.92rem; line-height: 1.35; color: var(--white); margin: 0; }
+        .closure-ribbon-points { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem 1.75rem; margin: 0; padding: 0; }
+        .closure-ribbon-points li { position: relative; padding-left: 0.85rem; font-size: 0.84rem; line-height: 1.4; color: rgba(255, 255, 255, 0.92); }
+        .closure-ribbon-points li::before { content: ''; position: absolute; left: 0; top: 0.5em; width: 5px; height: 5px; border-radius: 50%; background: #93C5FD; }
+        .closure-ribbon-close { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.1); color: var(--white); font-size: 1.3rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+        .closure-ribbon:not([hidden]) + .split-hero { margin-top: 0; }
+        .closure-ribbon:not([hidden]) + .split-hero .hero-left { padding-top: 2.5rem; }
+        @media (max-width: 1024px) {
+            .closure-ribbon-points { grid-template-columns: 1fr; gap: 0.3rem; }
+            .closure-ribbon:not([hidden]) + .split-hero .hero-left { padding-top: 3rem; }
+        }
+        @media (max-width: 992px) {
+            .closure-ribbon { margin-top: 80px; }
+            .closure-ribbon-inner { padding: 0.75rem 1.5rem; align-items: flex-start; }
+            .closure-ribbon:not([hidden]) + .split-hero .hero-left { padding-top: 1.5rem; }
+        }
+        @media (max-width: 480px) {
+            .closure-ribbon-inner { padding: 0.7rem 1.25rem; gap: 0.75rem; }
+            .closure-ribbon-dates { font-size: 0.86rem; }
+            .closure-ribbon-points li { font-size: 0.8rem; }
+            .closure-ribbon:not([hidden]) + .split-hero .hero-left { padding-top: 1.25rem !important; }
+        }
     </style>
 
     <link rel="stylesheet" href="fonts.css?v=1" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="index.css?v=24.3" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="index.css?v=24.5" media="print" onload="this.media='all'">
     <noscript>
         <link rel="stylesheet" href="fonts.css?v=1">
-        <link rel="stylesheet" href="index.css?v=24.3">
+        <link rel="stylesheet" href="index.css?v=24.5">
     </noscript>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
     <style>
@@ -207,6 +237,37 @@
     </header>
 
     <main id="main-content" role="main">
+        <!-- Year-End Closure Notification Ribbon -->
+        <aside class="closure-ribbon" id="closure-ribbon" aria-label="Year-end closure notice">
+            <div class="closure-ribbon-inner">
+                <div class="closure-ribbon-content">
+                    <div class="closure-ribbon-header">
+                        <span class="closure-ribbon-badge">Year-End Festive Break</span>
+                        <p class="closure-ribbon-dates">
+                            Closing <strong>18 December 2026</strong> &bull; Reopening <strong>4 January 2027</strong>
+                        </p>
+                    </div>
+                    <ul class="closure-ribbon-points">
+                        <li>
+                            <strong>Boardroom &amp; Function Bookings:</strong> Please arrange by <strong>15 December 2026</strong> to avoid last-minute requests during closure.
+                        </li>
+                        <li>
+                            <strong>Existing Tenants:</strong> Official closure notice emailed with access and arrangement details for this period.
+                        </li>
+                    </ul>
+                </div>
+                <button
+                    type="button"
+                    class="closure-ribbon-close"
+                    id="closureRibbonDismiss"
+                    aria-label="Dismiss year-end closure notice"
+                    title="Dismiss notice"
+                >
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        </aside>
+
         <!-- Hero Section -->
         <section class="hero split-hero">
             <div class="hero-left">
@@ -517,7 +578,7 @@
         </div>
     </footer>
 
-    <script src="index.js" defer></script>
+    <script src="index.js?v=2" defer></script>
 
     <!-- Video Modal -->
     <div id="video-modal" role="dialog" aria-modal="true" aria-label="Virtual Tour Video">

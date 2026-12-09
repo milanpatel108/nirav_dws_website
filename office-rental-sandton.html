@@ -151,6 +151,7 @@
             --font-heading: 'Playfair Display', serif; --font-body: 'Inter', sans-serif;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        @media (min-width: 769px) { html[lang] { font-size: 100%; } }
         body { background-color: var(--white); color: var(--black); font-family: var(--font-body); line-height: 1.7; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
         .container { max-width: 1320px; margin: 0 auto; padding: 0 2rem; }
         .navbar { position: fixed; top: 0; left: 0; right: 0; width: 100%; z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 5%; background: var(--white); border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
